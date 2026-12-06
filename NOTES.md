@@ -45,8 +45,11 @@ its model of a bar's speed
 - The engine is JerryScript, and busy-cli builds to an `es2020` target with no polyfills. Classes, Map and Set,
   typed arrays, generators and template strings work. Missing: `Intl`, `TextEncoder`, `crypto`, `performance`,
   `queueMicrotask`. **[emu][src]**
-- `AbortController` is a stub on a bar, so busy-lib's fetch timeout fails on hardware. The app uses plain `fetch`
-  (`bar-app/src/bar.ts`). **[docs]**
+- On firmware 1.4.1, busy-lib's default 3 s request timeout fired on calls to the bar's own API while the app read a
+  large HTTPS response, and the bar's missing `Response.clone()` turned each failure into
+  `TypeError: Expected a function`. BUSY lists this as "being looked into" and suggests calling the API with `fetch`
+  until then, so the app uses plain `fetch` (`bar-app/src/bar.ts`). **[docs]** busy-lib only creates an
+  `AbortController` when its timeout is above 0 (`createClient.js`, busy-lib 0.21.1). **[src]**
 - Passing `headers: undefined` makes `fetch` throw, so the key is left out. **[emu]**
 
 ## Memory

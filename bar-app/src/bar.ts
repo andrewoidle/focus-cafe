@@ -1,5 +1,6 @@
-// The bar's own HTTP API, called with plain fetch (busy-lib's timeout needs AbortController, which a bar lacks:
-// NOTES.md). Note: passing `headers: undefined` makes the bar's fetch throw, so headers are only set with a body.
+// The bar's own HTTP API, called with plain fetch: on firmware 1.4.1 busy-lib's 3 s timeout fires on slow calls and
+// its errors come out as `TypeError: Expected a function`, and BUSY suggests fetch until that is fixed (NOTES.md,
+// JavaScript). Note: passing `headers: undefined` makes the bar's fetch throw, so headers are only set with a body.
 import manifest from "./appmeta/manifest.json";
 
 export const APP = manifest.id;
