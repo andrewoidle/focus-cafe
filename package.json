@@ -1,0 +1,15 @@
+{
+  "name": "focus-cafe",
+  "private": true,
+  "description": "Focus Cafe: a cozy caf\u00e9 body-doubling app for BUSY Bar. Dev scripts for the shared core (no dependencies).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tools/test/*.test.ts\"",
+    "test:update": "UPDATE_SNAPSHOTS=1 node --test \"tools/test/*.test.ts\"",
+    "snapshots": "node tools/snapshot.ts",
+    "sim": "node sim/sim.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

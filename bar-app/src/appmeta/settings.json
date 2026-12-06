@@ -1,0 +1,131 @@
+{
+  "format_version": 1,
+  "version": 5,
+  "fields": {
+    "table_code": {
+      "type": "string",
+      "label": "Your usual table",
+      "description": "The code of a private table to sit at with friends. Empty: a public table, or the one you started from the menu.",
+      "default": "",
+      "max_length": 12
+    },
+    "demo": {
+      "type": "boolean",
+      "label": "Demo mode",
+      "description": "Show a recorded table instead of real people. Nothing is sent.",
+      "default": false
+    },
+    "server_url": {
+      "type": "string",
+      "label": "Cafe server",
+      "description": "Address of the Focus Cafe server. Empty: demo mode only.",
+      "default": "https://focus-cafe.fly.dev",
+      "max_length": 120
+    },
+    "focus_minutes": {
+      "type": "integer",
+      "label": "Usual focus length (min)",
+      "description": "Where the timer picker starts when no repeating rhythm is set. Turn the wheel at the table to change it.",
+      "default": 25,
+      "min": 5,
+      "max": 180,
+      "step": 5
+    },
+    "rhythm": {
+      "type": "enum",
+      "label": "Repeating rhythm",
+      "description": "Focus, then a refill, again and again. Off: one timer at a time.",
+      "default": "off",
+      "options": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "25-5",
+          "label": "25 min focus, 5 min refill"
+        },
+        {
+          "value": "50-10",
+          "label": "50 min focus, 10 min refill"
+        },
+        {
+          "value": "90-15",
+          "label": "90 min focus, 15 min refill"
+        }
+      ]
+    },
+    "share_fidgets": {
+      "type": "boolean",
+      "label": "Share my fidgets",
+      "description": "Your table sees a small twitch when you touch your bar.",
+      "default": true
+    },
+    "show_sky": {
+      "type": "boolean",
+      "label": "Show my window's time of day",
+      "description": "Your window shows morning, day, evening or night to your table. Off: a neutral window.",
+      "default": true
+    },
+    "sound_bell": {
+      "type": "boolean",
+      "label": "Door bell sound",
+      "description": "A soft bell when someone pulls up a chair. Never during your focus timer.",
+      "default": false
+    },
+    "sound_clink": {
+      "type": "boolean",
+      "label": "Cup clink sound",
+      "description": "A gentle clink when your timer ends, and when the table finishes together.",
+      "default": false
+    },
+    "brightness": {
+      "type": "enum",
+      "label": "Cafe brightness",
+      "description": "How bright the cafe is on the front display.",
+      "default": "medium",
+      "options": [
+        {
+          "value": "low",
+          "label": "Dim"
+        },
+        {
+          "value": "medium",
+          "label": "Cozy"
+        },
+        {
+          "value": "high",
+          "label": "Bright"
+        }
+      ]
+    },
+    "theme": {
+      "type": "enum",
+      "label": "Cafe colors",
+      "description": "The look of the room on the front display. The critters stay the same.",
+      "default": "bluehour",
+      "options": [
+        {
+          "value": "bluehour",
+          "label": "Blue hour"
+        },
+        {
+          "value": "solarized",
+          "label": "Solarized"
+        },
+        {
+          "value": "teal",
+          "label": "Teal study"
+        },
+        {
+          "value": "nord",
+          "label": "Nord"
+        },
+        {
+          "value": "espresso",
+          "label": "Espresso"
+        }
+      ]
+    }
+  }
+}

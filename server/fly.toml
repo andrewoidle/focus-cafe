@@ -1,0 +1,38 @@
+# Fly.io configuration for Focus Cafe's server: deployed at https://focus-cafe.fly.dev (iad), one machine, one volume.
+# Deploy from the repository's root (the Dockerfile needs two files of the bar app):
+#   fly deploy . --config server/fly.toml --dockerfile server/Dockerfile --ha=false
+app = "focus-cafe"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PUBLIC_BASE_URL = "https://focus-cafe.fly.dev"
+  # Fly's X-Forwarded-For is "<client>, <the app's own address>": the client is two hops from the right.
+  TRUST_PROXY_HOPS = "2"
+  LOG_LEVEL = "info"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # One machine, always on: rate limits and presence live in its memory, SQLite on its volume, and a cold start
+  # longer than 5 s would hit the bar's fetch timeout (NOTES.md).
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "3s"
+
+[[mounts]]
+  source = "table_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

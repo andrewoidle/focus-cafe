@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "sourceMap": false
+  },
+  "include": ["src", "../bar-app/src/core/events.ts", "../bar-app/src/core/wire.ts"]
+}

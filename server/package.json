@@ -1,0 +1,31 @@
+{
+  "name": "focus-cafe-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Focus Cafe's server: seats, tables and events for the BUSY Bar caf\u00e9 app.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').cpSync('src/migrations','dist/server/src/migrations',{recursive:true})\"",
+    "start": "node dist/server/src/index.js",
+    "test": "vitest run",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24.19.4",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "better-sqlite3": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "skipLibCheck": true,
+    "rootDir": "..",
+    "outDir": "dist",
+    "noEmit": true
+  },
+  /* The server shares the event types and the wire format with the bar app. `npm run lint` also checks the
+     simulator and the tools (with the core they import); the build (tsconfig.build.json) does not include them. */
+  "include": ["src", "test", "../bar-app/src/core/events.ts", "../bar-app/src/core/wire.ts", "../sim", "../tools"],
+  /* The end-to-end test imports the bar app itself, which only bar-app's own tsconfig (bundler mode, the bar's
+     globals) can check; vitest runs it. */
+  "exclude": ["test/bars.test.ts"]
+}
