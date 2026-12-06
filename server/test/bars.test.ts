@@ -362,11 +362,17 @@ describe("one bar", () => {
     const a = new Bar(settings({ demo: true }));
     const captions = new Set<string>();
     const corner = new Set<number>();
+    const together = new Set<string>();
+    let countdown = false;
     for (let s = 0; s < 130; s++) {
       await run(1000, a);
       expect(a.back()[0]).toBe("DEMO: a recorded table");
       expect(a.shows("label")).toBe(true);
       captions.add(a.back()[2]);
+      if (a.back()[1].startsWith("together in")) {
+        together.add(a.back()[1]);
+      }
+      countdown = countdown || a.corner("10m");
       for (let m = 0; m <= 80; m++) {
         if (a.corner(String(m))) {
           corner.add(m);
@@ -378,6 +384,10 @@ describe("one bar", () => {
     expect(Math.min(...corner)).toBe(1);
     expect(corner.size).toBe(75);
     expect(captions.has("amber asks: 75 min together?")).toBe(true);
+    // The shared start counts down in the demo's minutes too, on both screens: never seconds.
+    expect(countdown).toBe(true);
+    expect([...together].every((l) => / min$/.test(l))).toBe(true);
+    expect(together.has("together in 10 min")).toBe(true);
     expect(captions.has("mugs clink: finished together!")).toBe(true);
     expect(captions.has("you joined in: mug topped up")).toBe(true);
     expect((db.prepare("SELECT COUNT(*) AS n FROM seats").get() as { n: number }).n).toBe(0);

@@ -378,6 +378,7 @@ export class App {
         minutesLeft: timer !== null ? Math.ceil(remainingMs(timer, now) / minuteMs) : null,
         paused: timer !== null && timer.pausedAtMs !== null,
         startsInMs: invite !== null ? invite.startsAtMs - now : null,
+        minuteMs,
       },
       now,
     );

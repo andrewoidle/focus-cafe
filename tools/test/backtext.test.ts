@@ -116,7 +116,7 @@ test("the help scrolls four lines at a time and highlights none", () => {
 test("the demo says it is a demo, narrates the last event, and counts down a shared start", () => {
   assert.deepEqual(demoText({ focusing: false, caption: "", invite: null }).lines.slice(0, 4), ["DEMO: a recorded table", "just sitting", "regulars arriving", "timers are sped up"]);
   assert.deepEqual(demoText({ focusing: true, caption: "you joined in: mug topped up", invite: { startsInMs: 10000, joining: 2 } }).lines.slice(1, 4), [
-    "together in 10 s",
+    "together in 10 min",
     "you joined in: mug topped up",
     "2 joining",
   ]);
@@ -128,6 +128,10 @@ test("small words: countdowns, the timer, pastries, the code", () => {
   assert.equal(countdownWords(1000), "5 s");
   assert.equal(shortCountdown(119000), "2m");
   assert.equal(shortCountdown(42000), "45s");
+  // The sped-up demo, where a second stands for a minute: its minutes, never seconds.
+  assert.equal(countdownWords(9200, 1000), "10 min");
+  assert.equal(countdownWords(400, 1000), "1 min");
+  assert.equal(shortCountdown(9200, 1000), "10m");
   const t = startTimer(0, 25 * 60000);
   assert.equal(timerWords(null, 0), null);
   assert.equal(timerWords(t, 60000), "24 min left");
@@ -154,7 +158,7 @@ test("every line is ASCII and short enough for the back screen", () => {
 
 /** Sitting at the table with nothing open and no timer. */
 function corner(extra: Partial<CornerState> = {}): CornerState {
-  return { overlay: "none", pickerMinutes: 25, minutesLeft: null, paused: false, startsInMs: null, ...extra };
+  return { overlay: "none", pickerMinutes: 25, minutesLeft: null, paused: false, startsInMs: null, minuteMs: 60000, ...extra };
 }
 
 test("the café's corner shows the owner's minutes: while picking, and for as long as the timer runs", () => {
@@ -176,6 +180,7 @@ test("a paused timer's minutes blink in the corner", () => {
 test("the corner counts down to a shared start, and the owner's own running timer comes first", () => {
   assert.equal(cornerLabel(corner({ startsInMs: 42000 }), 0), "45s");
   assert.equal(cornerLabel(corner({ startsInMs: 0 }), 0), "");
+  assert.equal(cornerLabel(corner({ startsInMs: 9200, minuteMs: 1000 }), 0), "10m");
   assert.equal(cornerLabel(corner({ startsInMs: 42000, minutesLeft: 10 }), 0), "10");
 });
 

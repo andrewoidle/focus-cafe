@@ -5,6 +5,7 @@
 // Lines are ASCII and short: the screen is 160 px wide, and its right 12 px belong to the firmware's status bar.
 
 import type { Sky } from "./frontart.ts";
+import { DEMO_MINUTE_MS } from "./demo.ts";
 import { minutesLeft } from "./timer.ts";
 import type { FocusTimer } from "./timer.ts";
 
@@ -47,17 +48,20 @@ export function pastryWords(already: number): string {
   return (PASTRY_NAMES[already] ?? "another treat") + " for you";
 }
 
-/** A calm countdown: whole minutes, then 5-second steps for the last minute and a half. */
-export function countdownWords(ms: number): string {
-  if (ms > 90000) {
-    return Math.ceil(ms / 60000) + " min";
+/**
+ * A calm countdown: whole minutes, then 5-second steps for the last minute and a half. In the sped-up demo a second
+ * stands for a minute (`minuteMs` 1000), so it counts whole minutes only.
+ */
+export function countdownWords(ms: number, minuteMs: number = 60000): string {
+  if (ms > 90000 || minuteMs !== 60000) {
+    return Math.ceil(ms / minuteMs) + " min";
   }
   return Math.max(5, Math.ceil(ms / 5000) * 5) + " s";
 }
 
 /** The front's tiny countdown to a shared start: "2m", "45s". */
-export function shortCountdown(ms: number): string {
-  return countdownWords(ms).replace(" min", "m").replace(" s", "s");
+export function shortCountdown(ms: number, minuteMs: number = 60000): string {
+  return countdownWords(ms, minuteMs).replace(" min", "m").replace(" s", "s");
 }
 
 /** What is open over the table: the picker's minutes, or one of the back screen's lists and messages. */
@@ -71,6 +75,8 @@ export interface CornerState {
   paused: boolean;
   /** Until a shared start the table was invited to, or null. */
   startsInMs: number | null;
+  /** A minute: 60000, or 1000 in the sped-up demo. */
+  minuteMs: number;
 }
 
 /** A paused timer's minutes blink: this long shown, this long hidden. */
@@ -98,7 +104,7 @@ export function cornerLabel(s: CornerState, nowMs: number): string {
     const hidden = s.paused && Math.floor(nowMs / PAUSED_BLINK_MS) % 2 === 1;
     return hidden ? "" : String(s.minutesLeft);
   }
-  return s.startsInMs !== null && s.startsInMs > 0 ? shortCountdown(s.startsInMs) : "";
+  return s.startsInMs !== null && s.startsInMs > 0 ? shortCountdown(s.startsInMs, s.minuteMs) : "";
 }
 
 /** "12 min left", "paused, 12 min", or null with no timer. Whole minutes: calm, no ticking seconds. */
@@ -179,7 +185,7 @@ export interface DemoWords {
   focusing: boolean;
   /** Narration of the last event, with the regular's name: "amber raised a mug to the table". "" before the first. */
   caption: string;
-  /** A shared start that has not happened yet. */
+  /** A shared start that has not happened yet, counted in the demo's sped-up minutes. */
   invite: { startsInMs: number; joining: number } | null;
 }
 
@@ -187,7 +193,7 @@ export function demoText(v: DemoWords): BackText {
   return {
     lines: [
       "DEMO: a recorded table",
-      v.invite !== null ? "together in " + countdownWords(v.invite.startsInMs) : v.focusing ? "focusing" : "just sitting",
+      v.invite !== null ? "together in " + countdownWords(v.invite.startsInMs, DEMO_MINUTE_MS) : v.focusing ? "focusing" : "just sitting",
       v.caption === "" ? "regulars arriving" : v.caption,
       v.invite !== null ? v.invite.joining + " joining" : "timers are sped up",
       "",

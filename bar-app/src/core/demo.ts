@@ -63,11 +63,12 @@ type Line = [number, string, EventType, EventData?];
 const SCRIPT: Line[] = [
   [0, DEMO_YOU, "join"],
   [3, "demo-amber-9", "join"],
-  [5, "demo-amber-9", "invite", { startsAtMs: 15000, durationSec: 75 }],
   [6, "demo-basil-8", "join"],
   [9, "demo-cocoa-3", "join"],
-  [10, DEMO_YOU, "invite_join", { inviteId: 0 }],
+  // 10 sped-up minutes ahead, the most the server accepts.
+  [10, "demo-amber-9", "invite", { startsAtMs: 10000, durationSec: 75 }],
   [12, "demo-dune", "join"],
+  [13, DEMO_YOU, "invite_join", { inviteId: 0 }],
   [15, "demo-elm-7", "join"],
   [20, "demo-amber-9", "timer_start", { durationSec: 75 }],
   [20, DEMO_YOU, "timer_start", { durationSec: 75 }],

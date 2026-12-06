@@ -59,12 +59,14 @@ test("the demo shows the whole idea within about two minutes", () => {
 
 test("the demo starts a timer together: the invite counts down to the moment both timers show", () => {
   // Script second x shows at x s into the demo (the feed starts one delay in the past).
-  const { table } = playDemo(7);
+  const { table } = playDemo(11);
   const inv = table.invite!;
   assert.ok(inv !== null, "the invite is open");
   assert.deepEqual(inv.joined, ["demo-amber-9"]);
-  assert.ok(inv.startsAtMs - (S + 7000) > 10000, "a countdown of several seconds");
-  const { table: later } = playDemo(12);
+  assert.ok(inv.startsAtMs - (S + 11000) > 8000, "a countdown of several (sped-up) minutes");
+  // At most 10 minutes ahead, like a real invite (the server refuses more): in the demo, 10 s.
+  assert.ok(inv.startsAtMs - (S + 10000) <= 10000);
+  const { table: later } = playDemo(14);
   assert.deepEqual(later.invite!.joined, ["demo-amber-9", DEMO_YOU]);
   const { playedAt } = playDemo(40);
   const shown = playedAt.filter((p) => p.type === "timer_start").map((p) => p.at);
